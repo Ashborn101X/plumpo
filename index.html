@@ -7,39 +7,51 @@
   <style>
     html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
     iframe { width: 100%; height: 100%; border: 0; }
-    #musicBtn {
-      position: fixed; bottom: 16px; right: 16px; z-index: 9999;
-      padding: 8px 14px; border-radius: 999px; border: none;
-      background: #222; color: #fff; font-size: 14px; cursor: pointer;
-    }
   </style>
 </head>
 <body>
-  <audio id="bgMusic" src="love.mp3" loop preload="auto"></audio>
-  <button id="musicBtn">Play Song</button>
-  <iframe src="home.html" name="contentFrame"></iframe>
+  <audio id="bgMusic" src="song.mp3" autoplay loop preload="auto"></audio>
+  <iframe id="pageFrame" src="index.html" name="contentFrame"></iframe>
 
   <script>
     const audio = document.getElementById('bgMusic');
-    const btn = document.getElementById('musicBtn');
+    const iframe = document.getElementById('pageFrame');
 
-    function toggleMusic() {
+    function startMusic() {
       if (audio.paused) {
-        audio.play();
-        btn.textContent = 'Pause Song';
-      } else {
-        audio.pause();
-        btn.textContent = 'Play Song';
+        audio.play().then(() => {
+          // Stop listening once playback succeeds
+          removeUnlockListeners();
+        }).catch(() => {
+          // Browser blocked autoplay; will retry on first user interaction
+        });
       }
     }
 
-    btn.addEventListener('click', toggleMusic);
-    // Mobile browsers block autoplay until the user taps once
-    document.addEventListener('click', () => {
-      if (audio.paused) {
-        audio.play().then(() => btn.textContent = 'Pause Song').catch(() => {});
+    function removeUnlockListeners() {
+      document.removeEventListener('click', startMusic);
+      document.removeEventListener('touchstart', startMusic);
+      document.removeEventListener('keydown', startMusic);
+    }
+
+    // 1. Try to autoplay immediately when the page opens
+    window.addEventListener('load', startMusic);
+
+    // 2. Fallback: start on the very first tap/click anywhere on the outer page
+    document.addEventListener('click', startMusic);
+    document.addEventListener('touchstart', startMusic);
+    document.addEventListener('keydown', startMusic);
+
+    // 3. Also catch clicks/taps that happen INSIDE the iframe pages
+    iframe.addEventListener('load', () => {
+      try {
+        const innerDoc = iframe.contentWindow.document;
+        innerDoc.addEventListener('click', startMusic, { once: true });
+        innerDoc.addEventListener('touchstart', startMusic, { once: true });
+      } catch (e) {
+        // Ignored if opened locally via file:// where browser blocks iframe access
       }
-    }, { once: true });
+    });
   </script>
 </body>
 </html>
