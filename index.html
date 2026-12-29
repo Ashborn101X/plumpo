@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160d27">
+  <title>For Plumpo ♡</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif}
+    body{min-height:100vh;display:grid;place-items:center;overflow:hidden;color:#fff4fb;
+      background:radial-gradient(ellipse at 50% 35%,#51304f 0%,#25152f 48%,#100b20 100%)}
+    .stars{position:fixed;inset:0;pointer-events:none;background-image:
+      radial-gradient(1.5px 1.5px at 12% 18%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 75% 14%,#fff 98%,transparent),
+      radial-gradient(1.5px 1.5px at 88% 68%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 27% 79%,#fff 98%,transparent),
+      radial-gradient(1px 1px at 54% 53%,#fff 98%,transparent),
+      radial-gradient(1.5px 1.5px at 42% 9%,#fff 98%,transparent);
+      background-size:310px 270px;opacity:.7;animation:twinkle 4s ease-in-out infinite alternate}
+    @keyframes twinkle{from{opacity:.35}to{opacity:.9}}
+    main{position:relative;width:min(92vw,620px);padding:42px 22px;text-align:center}
+    .eyebrow{font-size:.8rem;letter-spacing:.28em;text-transform:uppercase;color:#e8b8d6}
+    h1{font-weight:normal;font-size:clamp(2.5rem,9vw,4.8rem);line-height:1.05;margin:18px 0 12px}
+    .sub{font-size:1.05rem;color:#e8d5e4;margin:0 0 34px}
+    .timer{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(8px,3vw,18px);max-width:520px;margin:auto}
+    .unit{padding:19px 6px;border:1px solid #d9a8c45c;border-radius:17px;background:#ffffff0d;backdrop-filter:blur(8px)}
+    .number{display:block;font-family:Arial,sans-serif;font-size:clamp(2rem,8vw,3.5rem);font-weight:300;color:#fff}
+    .label{display:block;margin-top:7px;font: .68rem Arial,sans-serif;letter-spacing:.16em;color:#dcb9d1}
+    .note{margin-top:34px;color:#d7b8cf;font-size:.9rem}
+    .heart{color:#f3a9cf}
+    @media(max-width:380px){.unit{padding:15px 3px}.label{font-size:.58rem}}
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <main>
+    <div class="eyebrow">A little moment, just for you</div>
+    <h1>For Plumpo <span class="heart">♡</span></h1>
+    <p class="sub">Something lovely is waiting at midnight…</p>
+    <div class="timer" aria-label="Countdown to New Year">
+      <div class="unit"><span class="number" id="days">00</span><span class="label">DAYS</span></div>
+      <div class="unit"><span class="number" id="hours">00</span><span class="label">HOURS</span></div>
+      <div class="unit"><span class="number" id="minutes">00</span><span class="label">MINUTES</span></div>
+      <div class="unit"><span class="number" id="seconds">00</span><span class="label">SECONDS</span></div>
+    </div>
+    <p class="note">Until a brand-new year begins <span class="heart">✧</span></p>
+  </main>
+  <script>
+    // India Standard Time: January 1, 2027 at 12:00 AM.
+    const target = new Date('2027-01-01T00:00:00+05:30').getTime();
+    const fields = ['days','hours','minutes','seconds'];
+    function updateCountdown(){
+      const remaining = target - Date.now();
+      if(remaining <= 0){
+        window.location.href = 'celebration.html';
+        return;
+      }
+      const values = [
+        Math.floor(remaining / 86400000),
+        Math.floor((remaining % 86400000) / 3600000),
+        Math.floor((remaining % 3600000) / 60000),
+        Math.floor((remaining % 60000) / 1000)
+      ];
+      fields.forEach((id,i)=>document.getElementById(id).textContent=String(values[i]).padStart(2,'0'));
+    }
+    updateCountdown();
+    setInterval(updateCountdown,1000);
+  </script>
+</body>
+</html>
