@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en"><head> <link rel="stylesheet" href="cute-fonts.css">
- <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050308"><title>A note from my heart ♡</title> <style>
-
+<html lang="en"><head>
+  <link rel="stylesheet" href="cute-fonts.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050308"><title>A note from my heart ♡</title>
+  <style>
     :root {
       color-scheme: dark;
       --pink: #f4a6c4;
@@ -11,8 +12,7 @@
       --muted: #bd91a5;
       --ink: #050308;
     }
-    <head>
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--cream);
@@ -20,7 +20,7 @@
         radial-gradient(ellipse at 50% 38%, rgba(91, 31, 67, .34), transparent 47%),
         radial-gradient(ellipse at 50% 100%, rgba(44, 18, 38, .26), transparent 55%),
         var(--ink);
-      font-family: Georgia, "Times New Roman", serif;
+      font-family: "Quicksand", Georgia, "Times New Roman", serif;
     }
     .stars, .stars::before, .stars::after {
       position: fixed; inset: 0; pointer-events: none; content: "";
@@ -50,6 +50,7 @@
     }
     h1 {
       z-index: 1; margin: 0; color: #ffeaf2; font-weight: 400;
+      font-family: "Pacifico", cursive;
       font-size: clamp(42px, 8vw, 68px); letter-spacing: .025em;
       text-shadow: 0 0 26px #e75a986b;
     }
@@ -144,7 +145,7 @@
     @media (prefers-reduced-motion: reduce) {
       .bouquet-wrap.is-revealed { animation: none; opacity: 1; filter: none; }
     }
-\n
+
     .fireworks-canvas {
       position: fixed; inset: 0; width: 100%; height: 100%;
       pointer-events: none; z-index: 1;
@@ -163,42 +164,39 @@
     @media (prefers-reduced-motion: reduce) {
       .new-year-greeting { animation: none; }
     }
-\n  
-.note-image {
-  display: block;
-  width: 100%;          /* Fills the width of the phone screen */
-  max-width: 500px;     /* Keeps it from looking huge on laptops/desktops */
-  height: auto;         /* Prevents stretching or squishing the image */
-  margin: 0 auto;       /* Centers the image horizontally */
-  object-fit: contain;  /* Ensures the entire PNG stays visible */
-}
-.story-image {
-    display: block;
-    width: 100%;
-    max-width: 500px;
-    height: auto;
-    object-fit: contain;
-    margin: 0 auto;
-}
+
     .note-image {
-  width: 100%;
-  max-height: 75vh;     /* Limits image height to 75% of the screen height */
-  height: auto;
-  object-fit: contain;
-}
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      max-height: 75vh;
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+    }
+    .story-image {
+      display: block;
+      width: 100%;
+      max-width: 500px;
+      height: auto;
+      object-fit: contain;
+      margin: 0 auto;
+    }
     .image-container {
-  width: 100%;
-  padding: 12px;
-  box-sizing: border-box; /* Keeps padding inside the 100% width */
-}
-.placeholder{border:1px dashed #a95a7c88;border-radius:16px;padding:24px;color:#bd91a5;background:rgba(22,11,20,.72);max-width:560px;margin:24px auto;font:11px/1.8 ui-monospace,monospace}
-.story-button{display:inline-block;text-decoration:none;border:1px solid #a95a7c88;border-radius:999px;padding:12px 19px;background:rgba(27,13,24,.9);color:#f5cddd;font:10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;margin:8px}
-</style></head>
+      width: 100%;
+      padding: 12px;
+      box-sizing: border-box;
+    }
+    .placeholder{border:1px dashed #a95a7c88;border-radius:16px;padding:24px;color:#bd91a5;background:rgba(22,11,20,.72);max-width:560px;margin:24px auto;font:11px/1.8 ui-monospace,monospace}
+    .story-button{display:inline-block;text-decoration:none;border:1px solid #a95a7c88;border-radius:999px;padding:12px 19px;background:rgba(27,13,24,.9);color:#f5cddd;font:10px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;margin:8px}
+  </style>
+</head>
 <body><div class="stars" aria-hidden="true"></div>
 <main class="page"><div class="page-content">
 <p class="eyebrow">a note from my heart</p><h1>For Plumpo ♡</h1>
 <p class="subtitle">a few words, just for you…</p>
 <!-- LATER: upload letter image to images/letter.png -->
 <img class="story-image" src="letter.png" alt="A letter for Plumpo" onerror="this.hidden=true;document.getElementById('letterPlaceholder').hidden=false">
+<div id="letterPlaceholder" class="placeholder" hidden>LETTER PLACEHOLDER ♡<br>Upload your letter image to letter.png</div>
 <div class="controls"><a class="story-button" href="flowers.html">Now, see your flowers ♡</a></div>
 </div><div class="footer">A SMALL GIFT · MADE JUST FOR YOU</div></main></body></html>
