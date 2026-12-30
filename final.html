@@ -1,7 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050308"><title>One last surprise ♡</title><style>
-    <link rel="stylesheet" href="cute-fonts.css">
+<meta name="theme-color" content="#050308"><title>One last surprise ♡</title>
+<link rel="stylesheet" href="cute-fonts.css">
+<style>
     :root {
       color-scheme: dark;
       --pink: #f4a6c4;
@@ -10,7 +11,7 @@
       --muted: #bd91a5;
       --ink: #050308;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--cream);
@@ -18,7 +19,7 @@
         radial-gradient(ellipse at 50% 38%, rgba(91, 31, 67, .34), transparent 47%),
         radial-gradient(ellipse at 50% 100%, rgba(44, 18, 38, .26), transparent 55%),
         var(--ink);
-      font-family: Georgia, "Pacifico", serif;
+      font-family: "Quicksand", Georgia, serif;
     }
     .stars, .stars::before, .stars::after {
       position: fixed; inset: 0; pointer-events: none; content: "";
@@ -48,29 +49,33 @@
     }
     h1 {
       z-index: 1; margin: 0; color: #ffeaf2; font-weight: 400;
-      font-size: clamp(42px, 8vw, 68px); letter-spacing: .025em;
+      font-family: "Pacifico", cursive;
+      font-size: clamp(30px, 6.2vw, 48px); line-height: 1.35; letter-spacing: .02em;
       text-shadow: 0 0 26px #e75a986b;
     }
     .subtitle { z-index: 1; margin: 10px 0 0; color: #d9a9bd; font-size: 16px; font-style: italic; }
 
-    .page-content { width: min(92vw, 720px); margin: 0 auto; position: relative; z-index: 1; }
+    .page-content { width: min(92vw, 620px); margin: 0 auto; position: relative; z-index: 1; }
 
     .media-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
+      display: flex;
+      flex-direction: column;
       align-items: center;
+      gap: 18px;
       margin: 28px auto;
     }
     .media-card {
       position: relative;
       aspect-ratio: 1 / 1;
-      width: 100%;
+      width: min(88vw, 460px);
       border-radius: 18px;
       overflow: hidden;
       background: #000;
       border: 1px solid #a95a7c55;
       box-shadow: 0 16px 34px rgba(230, 91, 151, .16);
+    }
+    .media-card--video {
+      width: min(72vw, 310px);
     }
     .media-card img,
     .media-card video {
@@ -105,13 +110,13 @@
   <main class="page">
     <div class="page-content">
       <p class="eyebrow">Ripped it out myself hehe!T-T!</p>
-      <h1> A single lanuage is not enough to express my love for u mwah♡</h1>
+      <h1>A single language is not enough to express my love for u mwah♡</h1>
 
       <div class="media-grid">
         <div class="media-card">
-          <img src="love_heart.png" alt="Neon pink heart in 28 languages">
+          <img src="love_heart_1x1.png" alt="Neon pink heart in 28 languages">
         </div>
-        <div class="media-card">
+        <div class="media-card media-card--video">
           <video src="video_1.mp4" autoplay loop muted playsinline></video>
         </div>
       </div>
