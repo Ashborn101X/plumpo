@@ -1,8 +1,17 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050308"><title>One last surprise ♡</title>
-<link rel="stylesheet" href="cute-fonts.css">
-<style>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050308">
+  <title>One last surprise ♡</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cute-fonts.css">
+
+  <style>
     :root {
       color-scheme: dark;
       --pink: #f4a6c4;
@@ -12,13 +21,16 @@
       --ink: #050308;
     }
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; background: #050308; }
     body {
-      margin: 0; min-height: 100vh; overflow-x: hidden; color: var(--cream);
-      background:
-        radial-gradient(ellipse at 50% 38%, rgba(91, 31, 67, .34), transparent 47%),
-        radial-gradient(ellipse at 50% 100%, rgba(44, 18, 38, .26), transparent 55%),
-        var(--ink);
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #fff0f5;
+      background-color: #050308;
+      background-image:
+        radial-gradient(ellipse at 50% 38%, rgba(91, 31, 67, .42), transparent 52%),
+        radial-gradient(ellipse at 50% 100%, rgba(44, 18, 38, .35), transparent 60%);
       font-family: "Quicksand", Georgia, serif;
     }
     .stars, .stars::before, .stars::after {
@@ -51,9 +63,8 @@
       z-index: 1; margin: 0; color: #ffeaf2; font-weight: 400;
       font-family: "Pacifico", cursive;
       font-size: clamp(30px, 6.2vw, 48px); line-height: 1.35; letter-spacing: .02em;
-      text-shadow: 0 0 26px #e75a986b;
+      text-shadow: 0 2px 14px #000, 0 0 26px #e75a98aa;
     }
-    .subtitle { z-index: 1; margin: 10px 0 0; color: #d9a9bd; font-size: 16px; font-style: italic; }
 
     .page-content { width: min(92vw, 620px); margin: 0 auto; position: relative; z-index: 1; }
 
@@ -104,7 +115,8 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
     }
-</style></head>
+  </style>
+</head>
 <body>
   <div class="stars" aria-hidden="true"></div>
   <main class="page">
@@ -117,7 +129,7 @@
           <img src="love_heart_1x1.png" alt="Neon pink heart in 28 languages">
         </div>
         <div class="media-card media-card--video">
-          <video src="video_1.mp4" autoplay loop muted playsinline></video>
+          <video src="VID_20261230_194353.mp4" autoplay loop muted playsinline></video>
         </div>
       </div>
 
@@ -127,4 +139,5 @@
     </div>
     <div class="footer">A SMALL GIFT · MADE JUST FOR YOU</div>
   </main>
-</body></html>
+</body>
+</html>
